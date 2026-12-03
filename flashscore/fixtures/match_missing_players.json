@@ -1,0 +1,312 @@
+{
+ "findEventById": {
+  "__typename": "Event",
+  "eventStage": {
+   "__typename": "EventCurrentStage",
+   "eventStageType": 3
+  },
+  "eventParticipants": [
+   {
+    "__typename": "EventParticipant",
+    "id": "0AtwzTal",
+    "type": {
+     "__typename": "ParticipantType",
+     "side": "HOME"
+    },
+    "lineup": {
+     "__typename": "Lineup",
+     "playerImportance": {
+      "__typename": "LineupPlayerImportance",
+      "total": 15,
+      "importances": [
+       {
+        "__typename": "LineupPlayerImportanceItem",
+        "id": "vNTtZiAr",
+        "importance": 10
+       },
+       {
+        "__typename": "LineupPlayerImportanceItem",
+        "id": "A3vo4Lf6",
+        "importance": 8
+       },
+       {
+        "__typename": "LineupPlayerImportanceItem",
+        "id": "tzwJ3As6",
+        "importance": 6
+       },
+       {
+        "__typename": "LineupPlayerImportanceItem",
+        "id": "0zO9SfkA",
+        "importance": 0
+       }
+      ]
+     },
+     "missingPlayers": [
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Yellow Cards",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "vNTtZiAr",
+        "name": "Aramburu J.",
+        "listName": "Aramburu J.",
+        "sortKey": 1,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "8pZ5p8hl-fmvsm7kE.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Venezuela",
+        "participant": {
+         "__typename": "Participant",
+         "url": "aranburu-jon"
+        }
+       }
+      },
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Hamstring Injury",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "A3vo4Lf6",
+        "name": "Barrenetxea A.",
+        "listName": "Barrenetxea A.",
+        "sortKey": 2,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "bZLzVhZg-SWxXwOTc.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Spain",
+        "participant": {
+         "__typename": "Participant",
+         "url": "barrenetxea-muguruza-ander"
+        }
+       }
+      },
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Foot Injury",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "tzwJ3As6",
+        "name": "Herrera Y.",
+        "listName": "Herrera Y.",
+        "sortKey": 3,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "8IM1xBYg-rPhZgIZ1.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Venezuela",
+        "participant": {
+         "__typename": "Participant",
+         "url": "herrera-yangel"
+        }
+       }
+      },
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Knee Injury - ACL",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "0zO9SfkA",
+        "name": "Odriozola A.",
+        "listName": "Odriozola A.",
+        "sortKey": 4,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "Gbt7KkWg-dM1xuyZ2.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Spain",
+        "participant": {
+         "__typename": "Participant",
+         "url": "odriozola-alvaro"
+        }
+       }
+      }
+     ],
+     "unsureMissingPlayers": []
+    }
+   },
+   {
+    "__typename": "EventParticipant",
+    "id": "8zpoY6U0",
+    "type": {
+     "__typename": "ParticipantType",
+     "side": "AWAY"
+    },
+    "lineup": {
+     "__typename": "Lineup",
+     "playerImportance": {
+      "__typename": "LineupPlayerImportance",
+      "total": 15,
+      "importances": [
+       {
+        "__typename": "LineupPlayerImportanceItem",
+        "id": "rPco96rl",
+        "importance": 0
+       },
+       {
+        "__typename": "LineupPlayerImportanceItem",
+        "id": "QNvlPm7s",
+        "importance": 13
+       },
+       {
+        "__typename": "LineupPlayerImportanceItem",
+        "id": "bXHrpEJ4",
+        "importance": 1
+       },
+       {
+        "__typename": "LineupPlayerImportanceItem",
+        "id": "QJlbDbQe",
+        "importance": 13
+       },
+       {
+        "__typename": "LineupPlayerImportanceItem",
+        "id": "zPUyR5Up",
+        "importance": 0
+       }
+      ]
+     },
+     "missingPlayers": [
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Broken Leg",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "rPco96rl",
+        "name": "Asencio R.",
+        "listName": "Asencio R.",
+        "sortKey": 4,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "OKXob0Da-beH5DkJg.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Spain",
+        "participant": {
+         "__typename": "Participant",
+         "url": "asencio-raul"
+        }
+       }
+      },
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Red Card",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "QNvlPm7s",
+        "name": "Bellingham J.",
+        "listName": "Bellingham J.",
+        "sortKey": 1,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "2Ntf6Ril-z3g9LPYR.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "England",
+        "participant": {
+         "__typename": "Participant",
+         "url": "bellingham-jude"
+        }
+       }
+      },
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Groin Injury",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "bXHrpEJ4",
+        "name": "Endrick",
+        "listName": "Endrick",
+        "sortKey": 3,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "vR2jQqHG-CraiE8n6.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Brazil",
+        "participant": {
+         "__typename": "Participant",
+         "url": "endrick"
+        }
+       }
+      },
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Muscle Injury",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "QJlbDbQe",
+        "name": "Konate I.",
+        "listName": "Konate I.",
+        "sortKey": 2,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "Ie0tPsEa-QiCzCq9F.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "France",
+        "participant": {
+         "__typename": "Participant",
+         "url": "konate-ibrahima"
+        }
+       }
+      },
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Knee Injury - ACL",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "zPUyR5Up",
+        "name": "Rodrygo",
+        "listName": "Rodrygo",
+        "sortKey": 5,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "8WZeV0Ca-ETv7OCai.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Brazil",
+        "participant": {
+         "__typename": "Participant",
+         "url": "rodrygo"
+        }
+       }
+      }
+     ],
+     "unsureMissingPlayers": []
+    }
+   }
+  ]
+ }
+}

@@ -16,7 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from flashscore import parsers as P          # noqa: E402
 from flashscore import players, refs, teams  # noqa: E402
 from flashscore.matches import (lineups_payload,  # noqa: E402
-                                standings_payload, top_scorers_payload)
+                                missing_players_payload, standings_payload,
+                                top_scorers_payload)
 
 FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 
@@ -431,6 +432,60 @@ def test_lineups_without_data_keep_both_sides_empty():
         {"type": {"side": "AWAY"}, "averageRating": None,
          "lineup": {"players": [], "formation": None, "groups": [], "coaches": None}}]}}
     assert lineups_payload(unpublished) == {"home": empty, "away": empty}
+
+
+# ---- missing players (dmpe2 persisted query) ---------------------------------------
+# match_missing_players.json is the dmpe2 answer for SYXHE5ln (Real Sociedad 0-4
+# Real Madrid) and match_missing_players_questionable.json the one for 0dZ8hgs0,
+# both captured 2026-12-03 (team logos dropped). The old df_scr_ feed answers "0".
+
+def _missing(name):
+    import json
+    return missing_players_payload(json.loads(load(name)))
+
+
+def test_missing_players_follow_the_site_sort_key():
+    sides = _missing("match_missing_players.json")
+    assert [p["player"]["name"] for p in sides["home"]] == \
+        ["Aramburu J.", "Barrenetxea A.", "Herrera Y.", "Odriozola A."]
+    # the feed lists Asencio (sortKey 4) first; the site orders by sortKey
+    assert [p["player"]["name"] for p in sides["away"]] == \
+        ["Bellingham J.", "Konate I.", "Endrick", "Asencio R.", "Rodrygo"]
+
+
+def test_missing_player_fields():
+    bellingham = _missing("match_missing_players.json")["away"][0]
+    assert bellingham == {
+        "player": {"id": "QNvlPm7s", "name": "Bellingham J.",
+                   "link": "https://www.flashscore.com/player/bellingham-jude/QNvlPm7s/",
+                   "image": "https://static.flashscore.com/res/image/data/2Ntf6Ril-z3g9LPYR.png"},
+        "country": {"id": None, "name": "England"},
+        "reason": "Red Card",
+        "likelihood": "Will not play",
+        "is_questionable": False,
+        "importance": 13,
+        "importance_total": 15,
+    }
+    asencio = _missing("match_missing_players.json")["away"][3]
+    assert asencio["importance"] == 0 and asencio["importance_total"] == 15
+
+
+def test_missing_players_questionable_merge_into_the_side():
+    home = _missing("match_missing_players_questionable.json")["home"]
+    assert [(p["player"]["name"], p["is_questionable"], p["likelihood"]) for p in home] == \
+        [("Brett A.", True, "Questionable"), ("Tzimas S.", False, "Will not play")]
+    assert home[0]["reason"] == "Health Problems"
+    assert home[0]["importance"] is None and home[0]["importance_total"] is None
+
+
+def test_missing_players_without_data_are_empty_lists():
+    assert missing_players_payload({}) == {"home": [], "away": []}
+    none = {"findEventById": {"eventParticipants": [
+        {"type": {"side": "HOME"}, "lineup": {"playerImportance": None, "missingPlayers": [],
+                                              "unsureMissingPlayers": []}},
+        {"type": {"side": "AWAY"}, "lineup": {"playerImportance": None, "missingPlayers": [],
+                                              "unsureMissingPlayers": []}}]}}
+    assert missing_players_payload(none) == {"home": [], "away": []}
 
 
 # ---- lookup cache entries hold parsed fields, never the page ------------------

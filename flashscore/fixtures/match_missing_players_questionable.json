@@ -1,0 +1,138 @@
+{
+ "findEventById": {
+  "__typename": "Event",
+  "eventStage": {
+   "__typename": "EventCurrentStage",
+   "eventStageType": 3
+  },
+  "eventParticipants": [
+   {
+    "__typename": "EventParticipant",
+    "id": "nVnYdAp4",
+    "type": {
+     "__typename": "ParticipantType",
+     "side": "HOME"
+    },
+    "lineup": {
+     "__typename": "Lineup",
+     "playerImportance": null,
+     "missingPlayers": [
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Lacking Match Fitness",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "xn1K9Ep6",
+        "name": "Tzimas S.",
+        "listName": "Tzimas S.",
+        "sortKey": 2,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "SMVXF9Ca-nXyP3KaH.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Greece",
+        "participant": {
+         "__typename": "Participant",
+         "url": "tzimas-stefanos"
+        }
+       }
+      }
+     ],
+     "unsureMissingPlayers": [
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Health Problems",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "0YsfqJn8",
+        "name": "Brett A.",
+        "listName": "Brett A.",
+        "sortKey": 1,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "67kNKcDa-EXKDHa5G.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Wales",
+        "participant": {
+         "__typename": "Participant",
+         "url": "brett-adam"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "__typename": "EventParticipant",
+    "id": "fejtelFG",
+    "type": {
+     "__typename": "ParticipantType",
+     "side": "AWAY"
+    },
+    "lineup": {
+     "__typename": "Lineup",
+     "playerImportance": null,
+     "missingPlayers": [
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Knee Injury - ACL",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "OQ7acORg",
+        "name": "Kuhn W.",
+        "listName": "Kuhn W.",
+        "sortKey": 1,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "O2MTmxXg-Q5ib580E.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Netherlands",
+        "participant": {
+         "__typename": "Participant",
+         "url": "kuhn-wessel"
+        }
+       }
+      },
+      {
+       "__typename": "LineupMissingPlayer",
+       "reason": "Muscle Injury",
+       "player": {
+        "__typename": "LineupPlayer",
+        "participantId": "UsLzacGG",
+        "name": "Ouaissa S.",
+        "listName": "Ouaissa S.",
+        "sortKey": 2,
+        "images": [
+         {
+          "__typename": "Image",
+          "path": "67q9YDcM-WnGqjgF8.png",
+          "variantType": 15,
+          "fallback": "MEN"
+         }
+        ],
+        "teamName": "Netherlands",
+        "participant": {
+         "__typename": "Participant",
+         "url": "ouaissa-sami"
+        }
+       }
+      }
+     ],
+     "unsureMissingPlayers": []
+    }
+   }
+  ]
+ }
+}

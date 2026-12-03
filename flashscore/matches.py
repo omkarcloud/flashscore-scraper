@@ -721,28 +721,74 @@ def _strip_markup(text):
 
 
 def get_missing_players(match):
-    """`df_scr_` — injuries and suspensions with the reason and how likely
-    the player is to feature."""
+    """Injuries and suspensions with the reason, whether the absence is
+    confirmed or only questionable, and how important the player is.
+
+    Read from the `dmpe2` persisted query the site's missing-players block
+    calls. The old `df_scr_` text feed answers "0" for every match since
+    late 2026, the same move as the line-ups `df_li_` -> `dlie2`."""
     match_id = _mid(match)
-    core, text = run_parallel([lambda: _core(match_id),
-                               lambda: _feed(f"df_scr_{_SPORT_SLOT}_{match_id}")])
-    sides = {"home": [], "away": []}
-    for record in P.parse_records(text):
-        if "SPI" not in record:
-            continue
-        side = "home" if P.to_int(record.get("SPT")) == 1 else "away"
-        sides[side].append({
-            "player": P.player_ref(record.get("SPI"), record.get("SPN"),
-                                   link_path=record.get("SPR")),
-            "country": P.country_ref(record.get("SPF"), record.get("SPG")),
-            "reason": P.clean(record.get("SPE")),
-            "likelihood": P.clean(record.get("SPD")),
-        })
+    core, data = run_parallel([
+        lambda: _core(match_id),
+        lambda: get_graphql_optional("dmpe2", {"eventId": match_id, "projectId": 2}),
+    ])
+    sides = missing_players_payload(data)
     result = _core_summary(match_id, core)
     result["home"] = sides["home"]
     result["away"] = sides["away"]
     result["count"] = len(sides["home"]) + len(sides["away"])
     return result
+
+
+# The site's own labels: a confirmed absence sits under "Missing Players"
+# ("Will not play" on predicted line-ups), an unsure one is badged "Questionable".
+_MISSING_SURE = "Will not play"
+_MISSING_UNSURE = "Questionable"
+
+
+def _missing_sort_key(entry):
+    """No `sortKey` sorts last, like the site's MAX_SAFE_INTEGER fallback."""
+    key = P.to_int((entry[0].get("player") or {}).get("sortKey"))
+    return key if key is not None else float("inf")
+
+
+def missing_players_payload(data):
+    """The `dmpe2` response -> {"home": [...], "away": [...]}.
+
+    Each side merges `missingPlayers` (confirmed) and `unsureMissingPlayers`
+    (questionable) and orders them by the player's `sortKey`, as the site
+    does. `importance` is the site's ring value for the player, out of the
+    side's `importance_total` (both null when the site has no rating)."""
+    sides = {"home": [], "away": []}
+    event = (data or {}).get("findEventById") or {}
+    for participant in event.get("eventParticipants") or []:
+        side = ((participant.get("type") or {}).get("side") or "").lower()
+        if side not in sides:
+            continue
+        lineup = participant.get("lineup") or {}
+        rating = lineup.get("playerImportance") or {}
+        importances = {i.get("id"): P.to_int(i.get("importance"))
+                       for i in rating.get("importances") or []}
+        total = P.to_int(rating.get("total"))
+        entries = [(m, False) for m in lineup.get("missingPlayers") or []] + \
+                  [(m, True) for m in lineup.get("unsureMissingPlayers") or []]
+        entries.sort(key=_missing_sort_key)
+        for missing, unsure in entries:
+            player = missing.get("player") or {}
+            player_id = P.clean(player.get("participantId"))
+            image = next((i.get("path") for i in player.get("images") or []), None)
+            sides[side].append({
+                "player": P.player_ref(player_id, player.get("listName") or player.get("name"),
+                                       slug=P.clean((player.get("participant") or {}).get("url")),
+                                       image_path=image),
+                "country": P.country_ref(None, player.get("teamName")),
+                "reason": P.clean(missing.get("reason")),
+                "likelihood": _MISSING_UNSURE if unsure else _MISSING_SURE,
+                "is_questionable": unsure,
+                "importance": importances.get(player_id),
+                "importance_total": total if player_id in importances else None,
+            })
+    return sides
 
 
 def get_point_by_point(match, set=None):
