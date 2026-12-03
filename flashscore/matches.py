@@ -425,67 +425,132 @@ def get_statistics(match, period=None):
 
 
 def get_lineups(match):
-    """`df_li_` — formations, starters, bench, coaches, ratings and the
-    in-match incidents attached to each player."""
+    """Formations, starters, bench, coaches, ratings and the in-match
+    incidents attached to each player.
+
+    Read from the `dlie2` persisted query the site's line-ups tab calls. The
+    old `df_li_` text feed answers "0" for every match since late 2026, which
+    left every side with no groups (chat 661)."""
     match_id = _mid(match)
-    core, text = run_parallel([lambda: _core(match_id),
-                               lambda: _feed(f"df_li_{_SPORT_SLOT}_{match_id}")])
-    sides = {"home": {"formation": None, "rating": None, "groups": []},
-             "away": {"formation": None, "rating": None, "groups": []}}
-    group_name = None
-    side = "home"
-    for record in P.parse_records(text):
-        # Each group ("Starting Lineups", "Substitutes", "Coaches") holds an
-        # `LC÷1` block of home players then an `LC÷2` block of away players;
-        # the marker record opens the block (LK on a player is NOT the side).
-        if "LP" not in record:
-            if "LB" in record:
-                group_name = P.clean(record.get("LB"))
-            if "LC" in record:
-                side = "away" if P.to_int(record.get("LC")) == 2 else "home"
-            continue
-        entry = sides[side]
-        if record.get("LD"):
-            entry["formation"] = P.clean(record.get("LD"))
-        # The team rating rides on the side's first player: LRH home, LRA away.
-        team_rating = record.get("LRH") or record.get("LRA")
-        if team_rating:
-            entry["rating"] = P.to_float(team_rating)
-        player = {
-            "player": P.player_ref(record.get("LP"), record.get("LI"),
-                                   image_path=record.get("LPI"), link_path=record.get("NU")),
-            "shirt_number": P.to_int(record.get("LJ")),
-            "surname": P.clean(record.get("LN")),
-            "country": P.country_ref(record.get("LO"), record.get("LQ")),
-            "rating": P.to_float(record.get("LPR")),
-            "role": P.clean(record.get("LS")),
-            "is_captain": P.clean(record.get("LR")) == "(C)",
-            "is_goalkeeper": P.clean(record.get("LR")) == "(G)",
-            "incident": _lineup_incident(record),
-        }
-        target = None
-        for group in entry["groups"]:
-            if group["name"] == group_name:
-                target = group
-                break
-        if target is None:
-            target = {"name": group_name, "players": []}
-            entry["groups"].append(target)
-        target["players"].append(player)
+    core, data = run_parallel([
+        lambda: _core(match_id),
+        lambda: get_graphql_optional("dlie2", {"eventId": match_id, "projectId": 2}),
+    ])
     result = _core_summary(match_id, core)
-    result["home"] = sides["home"]
-    result["away"] = sides["away"]
+    result.update(lineups_payload(data))
     return result
 
 
-def _lineup_incident(record):
-    """A player's in-match marker: a card with its text, or the substitution
-    partner (`LIN` is the other player's name, `LIU` their link)."""
-    label = P.clean(record.get("LIT"))
-    name = P.clean(record.get("LIN"))
-    if not label and not name:
+# `__typename` of a lineup incident -> the public type ("EventIncidentYellowRedCard"
+# -> "yellow_red_card"); a type the site adds later still gets a name.
+_INCIDENT_PREFIX = "EventIncident"
+
+
+def _incident_type(typename):
+    name = (typename or "").replace(_INCIDENT_PREFIX, "", 1)
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower() or None
+
+
+def _lineup_player_ref(player):
+    image = next((i.get("path") for i in player.get("images") or [] if i.get("variantType") == 81),
+                 None)
+    return P.player_ref(player.get("id") or player.get("participantId"),
+                        player.get("listName") or player.get("name"),
+                        slug=P.clean((player.get("participant") or {}).get("url")),
+                        image_path=image)
+
+
+def _lineup_incidents(player, refs_by_id):
+    """Every incident on a player, in the order the site lists them. A
+    substitution names the other player (`playerInId` on the one going off,
+    `playerOutId` on the one coming on)."""
+    incidents = []
+    for item in player.get("incidents") or []:
+        data = item.get("incident") or {}
+        partner = refs_by_id.get(item.get("playerInId") or item.get("playerOutId"))
+        incidents.append({
+            "type": _incident_type(item.get("__typename")),
+            "minute": P.clean(data.get("minute")),
+            "reasons": [r for r in (P.clean(x) for x in data.get("reasons") or []) if r],
+            "player": dict(partner) if partner else None,
+        })
+    return incidents
+
+
+def _legacy_incident(incidents):
+    """The single `incident` field kept from the text-feed era: the first
+    incident, with the substitution partner as `detail` and their link, or
+    the incident's name ("Red Card", "Goal") for everything else."""
+    if not incidents:
         return None
-    return {"minute": label, "detail": name, "link": P.link(record.get("LIU"))}
+    first = incidents[0]
+    partner = first.get("player")
+    if partner:
+        return {"minute": first["minute"], "detail": partner.get("name"), "link": partner.get("link")}
+    label = (first.get("type") or "").replace("_", " ").title() or None
+    return {"minute": first["minute"], "detail": label, "link": None}
+
+
+def _lineup_entry(player, refs_by_id):
+    roles = player.get("playerRoles") or []
+    suffixes = {P.clean(r.get("suffix")) for r in roles}
+    titles = [t for t in (P.clean(r.get("title")) for r in roles) if t]
+    incidents = _lineup_incidents(player, refs_by_id)
+    return {
+        "player": _lineup_player_ref(player),
+        "shirt_number": P.to_int(player.get("number")),
+        "surname": P.clean(player.get("fieldName")) or P.clean(player.get("name")),
+        "country": P.country_ref(None, player.get("teamName")),
+        "rating": P.to_float((player.get("rating") or {}).get("value")),
+        "role": ", ".join(titles) or None,
+        "is_captain": "(C)" in suffixes,
+        "is_goalkeeper": "(G)" in suffixes,
+        "incident": _legacy_incident(incidents),
+        "incidents": incidents,
+    }
+
+
+def lineups_payload(data):
+    """The `dlie2` response -> {"home": side, "away": side}, each side
+    {formation, rating, groups: [{name, players}]}. Groups follow the site's
+    order (Starting Lineups, Substitutes, ...) with Coaches last."""
+    sides = {"home": {"formation": None, "rating": None, "groups": []},
+             "away": {"formation": None, "rating": None, "groups": []}}
+    event = (data or {}).get("findEventById") or {}
+    participants = event.get("eventParticipants") or []
+    refs_by_id = {}
+    for participant in participants:
+        for player in (participant.get("lineup") or {}).get("players") or []:
+            ref = _lineup_player_ref(player)
+            if ref and ref.get("id"):
+                refs_by_id[ref["id"]] = ref
+    for participant in participants:
+        side = ((participant.get("type") or {}).get("side") or "").lower()
+        if side not in sides:
+            continue
+        lineup = participant.get("lineup") or {}
+        entry = sides[side]
+        entry["formation"] = P.clean((lineup.get("formation") or {}).get("name"))
+        entry["rating"] = P.to_float(participant.get("averageRating"))
+        players = {p.get("id"): p for p in lineup.get("players") or [] if p.get("id")}
+        placed = set()
+        for group in sorted(lineup.get("groups") or [], key=lambda g: g.get("sortKey") or 0):
+            members = [players[pid] for pid in group.get("playerIds") or [] if pid in players]
+            if not members:
+                continue
+            placed.update(p["id"] for p in members)
+            entry["groups"].append({"name": P.clean(group.get("name")),
+                                    "players": [_lineup_entry(p, refs_by_id) for p in members]})
+        rest = [p for pid, p in players.items() if pid not in placed]
+        if rest:
+            entry["groups"].append({"name": None,
+                                    "players": [_lineup_entry(p, refs_by_id) for p in rest]})
+        coaches = lineup.get("coaches") or {}
+        if coaches.get("players"):
+            entry["groups"].append({"name": P.clean(coaches.get("name")) or "Coaches",
+                                    "players": [_lineup_entry(c, refs_by_id)
+                                                for c in coaches["players"]]})
+    return sides
 
 
 def get_player_statistics(match):

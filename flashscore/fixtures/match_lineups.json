@@ -1,0 +1,671 @@
+{
+ "findEventById": {
+  "__typename": "Event",
+  "eventStage": {
+   "__typename": "EventCurrentStage",
+   "eventStage": 3,
+   "eventStageType": 3
+  },
+  "eventParticipants": [
+   {
+    "__typename": "EventParticipant",
+    "id": "IqjTaTK0",
+    "type": {
+     "__typename": "ParticipantType",
+     "side": "HOME"
+    },
+    "name": "Sevilla",
+    "averageRating": "6.3",
+    "lineup": {
+     "__typename": "Lineup",
+     "players": [
+      {
+       "__typename": "LineupPlayer",
+       "id": "UJ9btoDi",
+       "participantId": "UJ9btoDi",
+       "gender": "MEN",
+       "fieldName": "Nyland",
+       "listName": "Nyland O.",
+       "number": "13",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "voqndLuh-je9EQSC3.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "Norway",
+       "incidents": [],
+       "rating": {
+        "__typename": "LineupPlayerRating",
+        "value": "6.5",
+        "isBest": false
+       },
+       "participant": {
+        "__typename": "Participant",
+        "url": "nyland-orjan"
+       },
+       "playerRoles": [
+        {
+         "__typename": "LineupPlayerRole",
+         "suffix": "(G)",
+         "title": "Goalkeeper"
+        }
+       ],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      },
+      {
+       "__typename": "LineupPlayer",
+       "id": "CtN0gVgf",
+       "participantId": "CtN0gVgf",
+       "gender": "MEN",
+       "fieldName": "Sanchez",
+       "listName": "Sanchez J.",
+       "number": "26",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "QF8T4B23-IqU7YXuH.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "Spain",
+       "incidents": [
+        {
+         "__typename": "EventIncidentSubstitutionOut",
+         "incident": {
+          "__typename": "EventLineupIncidentData",
+          "id": "ncfUZfGU",
+          "playerId": "CtN0gVgf",
+          "minute": "77'",
+          "reasons": [],
+          "isHidden": false
+         },
+         "playerInId": "GOkrxtHi"
+        }
+       ],
+       "rating": {
+        "__typename": "LineupPlayerRating",
+        "value": "7.0",
+        "isBest": false
+       },
+       "participant": {
+        "__typename": "Participant",
+        "url": "sanchez-juanlu"
+       },
+       "playerRoles": [],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      },
+      {
+       "__typename": "LineupPlayer",
+       "id": "YgxuEfvL",
+       "participantId": "YgxuEfvL",
+       "gender": "MEN",
+       "fieldName": "Bade",
+       "listName": "Bade L.",
+       "number": "22",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "S8pCdf0n-v7Ao0ce2.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "France",
+       "incidents": [
+        {
+         "__typename": "EventIncidentRedCard",
+         "incident": {
+          "__typename": "EventLineupIncidentData",
+          "id": "UJCgAWmm",
+          "playerId": "YgxuEfvL",
+          "minute": "12'",
+          "reasons": [
+           "Holding"
+          ],
+          "isHidden": false
+         }
+        }
+       ],
+       "rating": {
+        "__typename": "LineupPlayerRating",
+        "value": "3.6",
+        "isBest": false
+       },
+       "participant": {
+        "__typename": "Participant",
+        "url": "bade-loic"
+       },
+       "playerRoles": [],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      },
+      {
+       "__typename": "LineupPlayer",
+       "id": "SKLFEpf6",
+       "participantId": "SKLFEpf6",
+       "gender": "MEN",
+       "fieldName": "Gudelj",
+       "listName": "Gudelj N.",
+       "number": "6",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "2HS623pQ-4IXBkhr2.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "Serbia",
+       "incidents": [],
+       "rating": {
+        "__typename": "LineupPlayerRating",
+        "value": "6.4",
+        "isBest": false
+       },
+       "participant": {
+        "__typename": "Participant",
+        "url": "gudelj-nemanja"
+       },
+       "playerRoles": [
+        {
+         "__typename": "LineupPlayerRole",
+         "suffix": "(C)",
+         "title": "Captain"
+        }
+       ],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      },
+      {
+       "__typename": "LineupPlayer",
+       "id": "GOkrxtHi",
+       "participantId": "GOkrxtHi",
+       "gender": "MEN",
+       "fieldName": "Peque",
+       "listName": "Peque",
+       "number": "14",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "b3cHkwPE-WQbXO6xE.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "Spain",
+       "incidents": [
+        {
+         "__typename": "EventIncidentSubstitutionIn",
+         "incident": {
+          "__typename": "EventLineupIncidentData",
+          "id": "t0Pwfb1n",
+          "playerId": "GOkrxtHi",
+          "minute": "77'",
+          "reasons": [],
+          "isHidden": false
+         },
+         "playerOutId": "CtN0gVgf"
+        }
+       ],
+       "rating": {
+        "__typename": "LineupPlayerRating",
+        "value": "6.2",
+        "isBest": false
+       },
+       "participant": {
+        "__typename": "Participant",
+        "url": "peque"
+       },
+       "playerRoles": [],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      },
+      {
+       "__typename": "LineupPlayer",
+       "id": "rZvtM9ch",
+       "participantId": "rZvtM9ch",
+       "gender": "MEN",
+       "fieldName": "Bueno Sebastian",
+       "listName": "Bueno M.",
+       "number": "28",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "hdw7fY13-8l90TQ0m.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "Spain",
+       "incidents": [
+        {
+         "__typename": "EventIncidentSubstitutionIn",
+         "incident": {
+          "__typename": "EventLineupIncidentData",
+          "id": "S4aISuUh",
+          "playerId": "rZvtM9ch",
+          "minute": "82'",
+          "reasons": [],
+          "isHidden": false
+         },
+         "playerOutId": "tUNr1qOE"
+        }
+       ],
+       "rating": null,
+       "participant": {
+        "__typename": "Participant",
+        "url": "bueno-manuel"
+       },
+       "playerRoles": [],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      }
+     ],
+     "formation": {
+      "__typename": "LineupFormation",
+      "name": "4-2-3-1"
+     },
+     "groups": [
+      {
+       "__typename": "LineupGroup",
+       "groupType": "STARTERS",
+       "sortKey": 11,
+       "name": "Starting Lineups",
+       "playerIds": [
+        "UJ9btoDi",
+        "CtN0gVgf",
+        "YgxuEfvL",
+        "SKLFEpf6"
+       ],
+       "transKey": "TRANS_DETAIL_LABEL_STARTING_LINEUPS",
+       "lineupGroupNumber": null
+      },
+      {
+       "__typename": "LineupGroup",
+       "groupType": "SUBSTITUTES",
+       "sortKey": 501,
+       "name": "Substitutes",
+       "playerIds": [
+        "rZvtM9ch",
+        "GOkrxtHi"
+       ],
+       "transKey": "TRANS_DETAIL_LABEL_SUBSTITUTES",
+       "lineupGroupNumber": null
+      }
+     ],
+     "coaches": {
+      "__typename": "LineupGroup",
+      "sortKey": 901,
+      "name": "Coaches",
+      "players": [
+       {
+        "__typename": "LineupPlayer",
+        "id": "d2udWb8S",
+        "participantId": "d2udWb8S",
+        "name": "Caparros J.",
+        "listName": "Caparros J.",
+        "teamName": "Spain",
+        "participant": {
+         "__typename": "Participant",
+         "url": "caparros-camino-joaquin"
+        }
+       }
+      ],
+      "playerIds": [
+       "d2udWb8S"
+      ]
+     }
+    }
+   },
+   {
+    "__typename": "EventParticipant",
+    "id": "Q9gyb7kD",
+    "type": {
+     "__typename": "ParticipantType",
+     "side": "AWAY"
+    },
+    "name": "Real Madrid",
+    "averageRating": "7.3",
+    "lineup": {
+     "__typename": "Lineup",
+     "players": [
+      {
+       "__typename": "LineupPlayer",
+       "id": "0S7ye9jr",
+       "participantId": "0S7ye9jr",
+       "gender": "MEN",
+       "fieldName": "Lunin",
+       "listName": "Lunin A.",
+       "number": "13",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "KpWc69It-Od9IuFTC.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "Ukraine",
+       "incidents": [],
+       "rating": {
+        "__typename": "LineupPlayerRating",
+        "value": "6.8",
+        "isBest": false
+       },
+       "participant": {
+        "__typename": "Participant",
+        "url": "lunin-andriy"
+       },
+       "playerRoles": [
+        {
+         "__typename": "LineupPlayerRole",
+         "suffix": "(G)",
+         "title": "Goalkeeper"
+        }
+       ],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      },
+      {
+       "__typename": "LineupPlayer",
+       "id": "bZWyoJnA",
+       "participantId": "bZWyoJnA",
+       "gender": "MEN",
+       "fieldName": "Modric",
+       "listName": "Modric L.",
+       "number": "10",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "Amdbm75K-YsJeAcz0.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "Croatia",
+       "incidents": [
+        {
+         "__typename": "EventIncidentAssistance",
+         "incident": {
+          "__typename": "EventLineupIncidentData",
+          "id": "WdbX1Jo3",
+          "playerId": "bZWyoJnA",
+          "minute": "75'",
+          "reasons": [],
+          "isHidden": true
+         },
+         "linkedIncidents": [
+          "S4amDRXr",
+          "WdbX1Jo3"
+         ]
+        }
+       ],
+       "rating": {
+        "__typename": "LineupPlayerRating",
+        "value": "7.9",
+        "isBest": false
+       },
+       "participant": {
+        "__typename": "Participant",
+        "url": "modric-luka"
+       },
+       "playerRoles": [
+        {
+         "__typename": "LineupPlayerRole",
+         "suffix": "(C)",
+         "title": "Captain"
+        }
+       ],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      },
+      {
+       "__typename": "LineupPlayer",
+       "id": "QNvlPm7s",
+       "participantId": "QNvlPm7s",
+       "gender": "MEN",
+       "fieldName": "Bellingham",
+       "listName": "Bellingham J.",
+       "number": "5",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "zNeLNmOE-z3g9LPYR.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "England",
+       "incidents": [
+        {
+         "__typename": "EventIncidentYellowCard",
+         "incident": {
+          "__typename": "EventLineupIncidentData",
+          "id": "OKv8Xhnf",
+          "playerId": "QNvlPm7s",
+          "minute": "66'",
+          "reasons": [
+           "Unsportsmanlike conduct",
+           "misses next match"
+          ],
+          "isHidden": false
+         }
+        },
+        {
+         "__typename": "EventIncidentGoal",
+         "incident": {
+          "__typename": "EventLineupIncidentData",
+          "id": "ERAmSzM5",
+          "playerId": "QNvlPm7s",
+          "minute": "87'",
+          "reasons": [],
+          "isHidden": false
+         },
+         "linkedIncidents": [
+          "ERAmSzM5",
+          "G2yRT8E7"
+         ]
+        }
+       ],
+       "rating": {
+        "__typename": "LineupPlayerRating",
+        "value": "8.1",
+        "isBest": true
+       },
+       "participant": {
+        "__typename": "Participant",
+        "url": "bellingham-jude"
+       },
+       "playerRoles": [],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      },
+      {
+       "__typename": "LineupPlayer",
+       "id": "Wn6E2SED",
+       "participantId": "Wn6E2SED",
+       "gender": "MEN",
+       "fieldName": "Mbappe",
+       "listName": "Mbappe K.",
+       "number": "9",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "dlIk8Svh-4W2C6rYS.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "France",
+       "incidents": [
+        {
+         "__typename": "EventIncidentGoal",
+         "incident": {
+          "__typename": "EventLineupIncidentData",
+          "id": "S4amDRXr",
+          "playerId": "Wn6E2SED",
+          "minute": "75'",
+          "reasons": [],
+          "isHidden": false
+         },
+         "linkedIncidents": [
+          "S4amDRXr",
+          "WdbX1Jo3"
+         ]
+        }
+       ],
+       "rating": {
+        "__typename": "LineupPlayerRating",
+        "value": "7.7",
+        "isBest": false
+       },
+       "participant": {
+        "__typename": "Participant",
+        "url": "mbappe-kylian"
+       },
+       "playerRoles": [],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      },
+      {
+       "__typename": "LineupPlayer",
+       "id": "zPYmze7F",
+       "participantId": "zPYmze7F",
+       "gender": "MEN",
+       "fieldName": "Ceballos",
+       "listName": "Ceballos D.",
+       "number": "19",
+       "images": [
+        {
+         "__typename": "Image",
+         "path": "2u4BmF3K-McIgWnHL.png",
+         "variantType": 81,
+         "fallback": "MEN"
+        }
+       ],
+       "teamName": "Spain",
+       "incidents": [
+        {
+         "__typename": "EventIncidentSubstitutionIn",
+         "incident": {
+          "__typename": "EventLineupIncidentData",
+          "id": "8KjeYsuQ",
+          "playerId": "zPYmze7F",
+          "minute": "77'",
+          "reasons": [],
+          "isHidden": false
+         },
+         "playerOutId": "tURBbW9S"
+        }
+       ],
+       "rating": {
+        "__typename": "LineupPlayerRating",
+        "value": "6.7",
+        "isBest": false
+       },
+       "participant": {
+        "__typename": "Participant",
+        "url": "ceballos-dani"
+       },
+       "playerRoles": [],
+       "seasonResult": null,
+       "marketValue": null,
+       "height": null,
+       "age": null,
+       "averageRating": null
+      }
+     ],
+     "formation": {
+      "__typename": "LineupFormation",
+      "name": "4-4-2"
+     },
+     "groups": [
+      {
+       "__typename": "LineupGroup",
+       "groupType": "STARTERS",
+       "sortKey": 11,
+       "name": "Starting Lineups",
+       "playerIds": [
+        "0S7ye9jr",
+        "bZWyoJnA",
+        "QNvlPm7s",
+        "Wn6E2SED"
+       ],
+       "transKey": "TRANS_DETAIL_LABEL_STARTING_LINEUPS",
+       "lineupGroupNumber": null
+      },
+      {
+       "__typename": "LineupGroup",
+       "groupType": "SUBSTITUTES",
+       "sortKey": 501,
+       "name": "Substitutes",
+       "playerIds": [
+        "zPYmze7F"
+       ],
+       "transKey": "TRANS_DETAIL_LABEL_SUBSTITUTES",
+       "lineupGroupNumber": null
+      }
+     ],
+     "coaches": {
+      "__typename": "LineupGroup",
+      "sortKey": 901,
+      "name": "Coaches",
+      "players": [
+       {
+        "__typename": "LineupPlayer",
+        "id": "nZQG5IgJ",
+        "participantId": "nZQG5IgJ",
+        "name": "Ancelotti C.",
+        "listName": "Ancelotti C.",
+        "teamName": "Italy",
+        "participant": {
+         "__typename": "Participant",
+         "url": "ancelotti-carlo"
+        }
+       }
+      ],
+      "playerIds": [
+       "nZQG5IgJ"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from flashscore import parsers as P          # noqa: E402
 from flashscore import players, refs, teams  # noqa: E402
-from flashscore.matches import (standings_payload,  # noqa: E402
-                                top_scorers_payload)
+from flashscore.matches import (lineups_payload,  # noqa: E402
+                                standings_payload, top_scorers_payload)
 
 FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 
@@ -348,6 +348,89 @@ def test_standings_tab_list_feed():
     records = P.parse_records(load("standings_tabs.txt"))
     tabs = next(r["TB"] for r in records if r.get("TB"))
     assert "1" in tabs.split(",") and "10" in tabs.split(",")
+
+
+# ---- line-ups (dlie2 persisted query) ---------------------------------------------
+# match_lineups.json is the dlie2 answer for GCxZ2uHc (Sevilla 0-2 Real Madrid,
+# captured 2026-12-03), trimmed to a few players per side. The old df_li_ feed
+# answers "0" for every match, which left every side with no groups (chat 661).
+
+def _lineups():
+    import json
+    return lineups_payload(json.loads(load("match_lineups.json")))
+
+
+def _by_name(side):
+    return {p["player"]["name"]: p for g in side["groups"] for p in g["players"]}
+
+
+def test_lineups_groups_hold_players_for_a_finished_match():
+    sides = _lineups()
+    home, away = sides["home"], sides["away"]
+    assert home["formation"] == "4-2-3-1" and away["formation"] == "4-4-2"
+    assert home["rating"] == 6.3 and away["rating"] == 7.3
+    assert [(g["name"], len(g["players"])) for g in home["groups"]] == \
+        [("Starting Lineups", 4), ("Substitutes", 2), ("Coaches", 1)]
+    assert [(g["name"], len(g["players"])) for g in away["groups"]] == \
+        [("Starting Lineups", 4), ("Substitutes", 1), ("Coaches", 1)]
+    starters = [p["player"]["name"] for p in home["groups"][0]["players"]]
+    assert starters == ["Nyland O.", "Sanchez J.", "Bade L.", "Gudelj N."]
+
+
+def test_lineups_player_fields():
+    nyland = _by_name(_lineups()["home"])["Nyland O."]
+    assert nyland["player"] == {
+        "id": "UJ9btoDi", "name": "Nyland O.",
+        "link": "https://www.flashscore.com/player/nyland-orjan/UJ9btoDi/",
+        "image": "https://static.flashscore.com/res/image/data/voqndLuh-je9EQSC3.png",
+    }
+    assert nyland["shirt_number"] == 13 and nyland["surname"] == "Nyland"
+    assert nyland["country"] == {"id": None, "name": "Norway"}
+    assert nyland["rating"] == 6.5 and nyland["role"] == "Goalkeeper"
+    assert nyland["is_goalkeeper"] and not nyland["is_captain"]
+    assert nyland["incident"] is None and nyland["incidents"] == []
+    modric = _by_name(_lineups()["away"])["Modric L."]
+    assert modric["is_captain"] and modric["role"] == "Captain"
+
+
+def test_lineups_incidents_cards_goals_and_substitutions():
+    home, away = _lineups()["home"], _lineups()["away"]
+    bade = _by_name(home)["Bade L."]
+    assert bade["incidents"] == [{"type": "red_card", "minute": "12'", "reasons": ["Holding"],
+                                  "player": None}]
+    assert bade["incident"] == {"minute": "12'", "detail": "Red Card", "link": None}
+    bellingham = _by_name(away)["Bellingham J."]
+    assert [(i["type"], i["minute"]) for i in bellingham["incidents"]] == \
+        [("yellow_card", "66'"), ("goal", "87'")]
+    sanchez = _by_name(home)["Sanchez J."]
+    off = sanchez["incidents"][0]
+    assert off["type"] == "substitution_out" and off["minute"] == "77'"
+    assert off["player"]["name"] == "Peque" and off["player"]["id"] == "GOkrxtHi"
+    assert sanchez["incident"] == {"minute": "77'", "detail": "Peque",
+                                   "link": "https://www.flashscore.com/player/peque/GOkrxtHi/"}
+    peque = _by_name(home)["Peque"]
+    assert peque["incidents"][0]["type"] == "substitution_in"
+    assert peque["incidents"][0]["player"]["name"] == "Sanchez J."
+
+
+def test_lineups_coaches_are_the_last_group():
+    coach = _lineups()["home"]["groups"][-1]["players"][0]
+    assert coach["player"]["name"] == "Caparros J."
+    assert coach["player"]["link"] == \
+        "https://www.flashscore.com/player/caparros-camino-joaquin/d2udWb8S/"
+    assert coach["shirt_number"] is None and coach["rating"] is None
+    assert coach["country"] == {"id": None, "name": "Spain"}
+
+
+def test_lineups_without_data_keep_both_sides_empty():
+    empty = {"formation": None, "rating": None, "groups": []}
+    assert lineups_payload({}) == {"home": empty, "away": empty}
+    unpublished = {"findEventById": {"eventParticipants": [
+        {"type": {"side": "HOME"}, "averageRating": None,
+         "lineup": {"players": [], "formation": None, "groups": [], "coaches": None}},
+        {"type": {"side": "AWAY"}, "averageRating": None,
+         "lineup": {"players": [], "formation": None, "groups": [], "coaches": None}}]}}
+    assert lineups_payload(unpublished) == {"home": empty, "away": empty}
 
 
 # ---- lookup cache entries hold parsed fields, never the page ------------------
